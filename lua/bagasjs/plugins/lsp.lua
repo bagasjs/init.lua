@@ -1,20 +1,20 @@
-return {
+local config = {
     "williamboman/mason-lspconfig.nvim",
     dependencies = {
         "williamboman/mason.nvim",
         "neovim/nvim-lspconfig",
+        "ranjithshegde/ccls.nvim",
     },
     config = function ()
         local cmp_lsp = require("cmp_nvim_lsp")
-
         require("mason").setup()
         require("mason-lspconfig").setup {
             ensure_installed = {
                 "lua_ls",
-                "rust_analyzer",
-                "clangd",
+                -- "rust_analyzer",
                 "gopls",
                 "tsserver",
+                "clangd",
                 -- "intelephense",
                 "pyright",
                 -- "cmake",
@@ -53,3 +53,10 @@ return {
         vim.api.nvim_set_keymap("n", "gd", "<cmd>lua vim.lsp.buf.definition()<CR>", { noremap = true, silent = true })
     end
 }
+
+local enabled = true;
+if enabled then
+    return config
+else
+    return {}
+end

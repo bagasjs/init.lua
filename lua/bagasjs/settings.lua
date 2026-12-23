@@ -27,3 +27,19 @@ vim.opt.undofile = true
 vim.g.netrw_browse_split = 0
 vim.g.netrw_banner = 0
 vim.g.netrw_winsize = 25
+vim.g.loaded_netrw = nil
+vim.g.loaded_netrwPlugin = nil
+
+
+local is_windows = vim.fn.has("win32") == 1 or vim.fn.has("win64") == 1
+if is_windows then
+    local bash_path = vim.fn.exepath("bash")
+
+    if vim.fn.executable(bash_path) == 1 then
+        vim.opt.shell = '"' .. bash_path .. '"'
+        vim.opt.shellcmdflag = "-c"
+        vim.opt.shellquote = ""
+        vim.opt.shellxquote = ""
+        vim.opt.shellslash = true
+    end
+end

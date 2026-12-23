@@ -24,30 +24,29 @@ map("v", "<M-k>", ":m '<-2<cr>gv=gv", { desc = "Move up" })
 map({"v", "x"}, "<", "<gv")
 map({"v", "x"}, ">", ">gv")
 
+-- formating
+map("v", "<leader><tab>f", "<CMD>'<,'>!tr -s \" \" | column -t -s \"|\" -o \"|\"<CR>", {
+    desc = "Format a markdown table",
+})
+
 -- tabs
 map("n", "<leader><tab><tab>", "<cmd>tabnew<cr>", { desc = "New Tab" })
 map("n", "<leader><tab>d", "<cmd>tabclose<cr>", { desc = "Close Tab" })
 map("n", "<leader><tab>]", "<cmd>tabnext<cr>", { desc = "Next Tab" })
 map("n", "<leader><tab>[", "<cmd>tabprevious<cr>", { desc = "Previous Tab" })
-map("n", "<leader><tab>t", "<CMD>tabnew<CR><CMD>terminal bash<CR>", { desc = "Open Terminal in new Tab" })
+-- map("n", "<leader><tab>t", "<cmd>tabnew<cr><cmd>term<cr>", { desc = "Open Terminal in new Tab" })
+map("n", "<leader><tab>t", function()
+    local dir = vim.g.WorkspaceFolder or vim.fn.getcwd()
+    vim.cmd("tabnew")
+    vim.fn.termopen(vim.o.shell, { cwd = dir })
+    vim.cmd("startinsert")
+end, { desc = "Open Terminal in new Tab" })
 map("t", "<ESC>", "<C-\\><C-n>")
 map({ "n", "t" }, "<leader><tab>k", "<CMD>bd!<CR>", { desc = "Forcefully kill a buffer useful for terminal buffer" })
 map("n", "<leader>pk", '<CMD>call chansend(b:terminal_job_id, "\\x03")<CR>', { desc = "Kill a process in a terminal mode" })
 
 -- utilities
 map("n", "<leader>er", "<cmd>edit $MYVIMRC<cr>", { desc = "Edit VIMRC" })
-map(
-    "n", "<leader><tab>r",
-    (function()
-        local command = vim.fn.input("Command > ")
-        if #command > 0 then
-            vim.cmd("tabnew")
-            vim.cmd("terminal " .. command)
-        end
-    end),
-    { desc = "Open terminal in new tab and run the command" }
-)
-
 map("n", "<leader>pm", function()
     if not vim.g.project_build_cmd then
         vim.g.project_build_cmd = vim.fn.input("Enter build command > ")

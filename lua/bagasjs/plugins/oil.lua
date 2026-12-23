@@ -4,7 +4,8 @@ local config = {
     -- Optional dependencies
     dependencies = { "nvim-tree/nvim-web-devicons" },
     config = (function()
-        require("oil").setup({
+        local oil = require("oil")
+        oil.setup({
             default_file_explorer = true,
             delete_to_trash = true,
             columns = {
@@ -33,3 +34,4 @@ if enabled then
 else
     return {}
 end
+
