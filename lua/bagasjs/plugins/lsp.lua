@@ -13,7 +13,7 @@ local config = {
                 "lua_ls",
                 -- "rust_analyzer",
                 "gopls",
-                "tsserver",
+                -- "tsserver",
                 "clangd",
                 -- "intelephense",
                 "pyright",

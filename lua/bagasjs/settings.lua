@@ -30,7 +30,6 @@ vim.g.netrw_winsize = 25
 vim.g.loaded_netrw = nil
 vim.g.loaded_netrwPlugin = nil
 
-
 local is_windows = vim.fn.has("win32") == 1 or vim.fn.has("win64") == 1
 if is_windows then
     local bash_path = vim.fn.exepath("bash")
