@@ -17,4 +17,15 @@ local function chdir_here()
     end
 end
 
-vim.api.nvim_create_user_command("CwdHere", chdir_here, { desc = "Change directory to current folder (if in explorer mode) or buffer's file location" })
+vim.api.nvim_create_user_command("CwdHere", 
+    function(opts)
+        -- Strictly only run the command if it's properly typed
+        if vim.fn.histget(":", -1) == "CwdHere" then
+            chdir_here()
+        end
+    end,
+    { 
+        nargs = 0,
+        desc = "Change directory to current folder (if in explorer mode) or buffer's file location" 
+    }
+)
