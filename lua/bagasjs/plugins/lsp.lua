@@ -16,7 +16,7 @@ local config = {
                 -- "tsserver",
                 "clangd",
                 -- "intelephense",
-                "pyright",
+                -- "pyright",
                 -- "cmake",
                 "emmet_ls",
                 "ols",
@@ -54,7 +54,7 @@ local config = {
     end
 }
 
-local enabled = true;
+local enabled = false;
 if enabled then
     return config
 else
