@@ -1,6 +1,5 @@
 local config = {
     'https://github.com/bagasjs/oil.nvim',
-    tag = "2027-01-01",
     config = (function()
         local oil = require("oil")
         oil.setup({

@@ -1,10 +1,11 @@
 return {
     -- Autocompletion
-    'hrsh7th/nvim-cmp',
+    "https://github.com/bagasjs/nvim-cmp",
+
+    tag = "2027-01-01",
+
     dependencies = {
-        'hrsh7th/cmp-nvim-lsp',
-        'hrsh7th/cmp-buffer',
-        'hrsh7th/cmp-path',
+        "https://github.com/bagasjs/nvim-cmp-sources"
     },
 
     config = function ()
