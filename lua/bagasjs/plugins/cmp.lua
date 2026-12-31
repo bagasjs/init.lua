@@ -25,17 +25,11 @@ return {
                 completion = cmp.config.window.bordered(),
                 documentation = cmp.config.window.bordered(),
             },
-            snippet = {
-                expand = (function(args)
-                    require("luasnip").lsp_expand(args.body)
-                end)
-            },
             formatting = {
                 fields = { "kind", "abbr", "menu" },
                 format = (function(entry, vim_item)
                     vim_item.menu = ({
                         nvim_lsp = "[LSP]",
-                        luasnip = "[Snippet]",
                         buffer = "[Buffer]",
                         path = "[Path]",
                     })[entry.source.name]

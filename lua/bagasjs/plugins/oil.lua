@@ -1,6 +1,6 @@
 local config = {
-    'stevearc/oil.nvim',
-    opts = {},
+    'https://github.com/bagasjs/oil.nvim',
+    tag = "2027-01-01",
     config = (function()
         local oil = require("oil")
         oil.setup({
@@ -9,6 +9,7 @@ local config = {
             columns = {
                 "icon",
                 "size",
+                "date",
                 "permissions",
             },
             view_options = {
@@ -32,4 +33,3 @@ if enabled then
 else
     return {}
 end
-

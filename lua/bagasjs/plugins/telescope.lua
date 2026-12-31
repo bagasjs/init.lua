@@ -1,5 +1,6 @@
 local config = {
-    "nvim-telescope/telescope.nvim",
+    "https://github.com/bagasjs/telescope.nvim",
+    tag = "2027-01-01",
     config = function ()
         local builtin = require("telescope.builtin")
         vim.keymap.set("n", "<leader>pf", builtin.find_files, {})

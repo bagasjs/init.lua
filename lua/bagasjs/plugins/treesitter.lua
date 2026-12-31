@@ -13,7 +13,8 @@ local config = {
     end
 }
 
-local enabled = true
+-- CONSIDER IF MAYBE I DON'T NEED TREESITTER
+local enabled = false
 if enabled then
     return config
 else
