@@ -1,13 +1,12 @@
-local lsp_config = {
-    clangd = {
+local configs = {
+    {
+        name = "clangd",
         cmd  = { "clangd" },
-    }
-    -- pyright = {
-    --     cmd = { "pyright" },
-    -- }
+        filetypes = { "c", "cpp" },
+    },
 }
 
-for name, config in pairs(lsp_config) do
-    vim.lsp.config(name, config)
-    vim.lsp.enable(name)
+for i, config in ipairs(configs) do
+    vim.lsp.config[config.name] = config
+    vim.lsp.enable(config.name)
 end

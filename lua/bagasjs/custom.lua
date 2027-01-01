@@ -29,4 +29,3 @@ vim.api.nvim_create_user_command("CwdHere",
         desc = "Change directory to current folder (if in explorer mode) or buffer's file location" 
     }
 )
-

@@ -42,3 +42,4 @@ if is_windows then
         vim.opt.shellslash = true
     end
 end
+

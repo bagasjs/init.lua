@@ -20,10 +20,7 @@ vim.api.nvim_create_autocmd({"BufNewFile", "BufRead"}, {
     end,
 })
 
--- 
 vim.keymap.set("n", "<leader>ll", (function()
     local command = vim.fn.input("Ex > ")
     vim.cmd("redir => r | " .. command .. " | redir END | put=r")
 end), {})
-
-
